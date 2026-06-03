@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: campus_mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  backend:
+    build: ./notification_app_be
+    container_name: campus_backend
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - MONGODB_URI=mongodb://mongodb:27017/campus_notifications
+      - JWT_SECRET=supersecretjwtsecretkey12345
+      - EXTERNAL_REGISTER_API=http://4.224.186.213/evaluation-service/register
+      - EXTERNAL_AUTH_API=http://4.224.186.213/evaluation-service/auth
+      - LOGS_API=http://4.224.186.213/evaluation-service/logs
+    depends_on:
+      - mongodb
+
+  frontend:
+    build: ./notification_app_fe
+    container_name: campus_frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  mongo_data:

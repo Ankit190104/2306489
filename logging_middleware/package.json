@@ -1,0 +1,7 @@
+{
+  "name": "logging-middleware",
+  "version": "1.0.0",
+  "description": "Custom logging middleware for Campus Notification Platform",
+  "main": "logger.js",
+  "dependencies": {}
+}
